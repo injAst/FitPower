@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=107050046', 'ym');
+
+    ym(107050046, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/107050046" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+ 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPower | Магазин спортивного питания</title>
+    <!-- Подключаем шрифт Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fc;
+            color: #1a1e2b;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Шапка */
+        .header {
+            padding: 20px 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f97316, #e11d48);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #1a1e2b;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: #f97316;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+        }
+
+        .header-icons i {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .header-icons i:hover {
+            color: #f97316;
+        }
+
+        /* Герой-блок */
+        .hero {
+            padding: 60px 0 80px;
+            background: linear-gradient(135deg, #f8f9fc 0%, #ffffff 100%);
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h2 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h2 span {
+            background: linear-gradient(135deg, #f97316, #e11d48);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #4b5565;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            background: linear-gradient(135deg, #f97316, #e11d48);
+            border-radius: 40px;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 350px;
+            box-shadow: 0 30px 40px -20px rgba(249, 115, 22, 0.3);
+        }
+
+        .hero-image i {
+            font-size: 180px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #f97316, #e11d48);
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 20px -5px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1a1e2b;
+            border: 2px solid #f97316;
+            box-shadow: none;
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: #f97316;
+            color: white;
+        }
+
+        /* Категории */
+        .categories {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            color: #4b5565;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(249, 115, 22, 0.08);
+            border-color: #f97316;
+        }
+
+        .category-icon {
+            font-size: 48px;
+            color: #f97316;
+            margin-bottom: 16px;
+        }
+
+        .category-card h3 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Товары */
+        .products {
+            padding: 40px 0 80px;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -8px rgba(249, 115, 22, 0.12);
+            border-color: #f97316;
+        }
+
+        .product-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fc, #ffffff);
+            position: relative;
+        }
+
+        .product-image i {
+            font-size: 80px;
+            color: #f97316;
+            opacity: 0.7;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #e11d48;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 20px 18px 24px;
+        }
+
+        .product-category {
+            color: #f97316;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin: 6px 0 8px;
+        }
+
+        .product-desc {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-weight: 800;
+            font-size: 22px;
+            color: #1a1e2b;
+        }
+
+        .product-price small {
+            font-size: 14px;
+            font-weight: 500;
+            color: #9ca3af;
+            text-decoration: line-through;
+            margin-left: 6px;
+        }
+
+        .add-to-cart {
+            background: none;
+            border: 2px solid #f97316;
+            color: #f97316;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            background: #f97316;
+            color: white;
+        }
+
+        /* Преимущества */
+        .features {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 48px;
+            color: #f97316;
+            margin-bottom: 16px;
+        }
+
+        .feature-item h4 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Акции */
+        .promo {
+            padding: 60px 0;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #f97316, #e11d48);
+            border-radius: 40px;
+            padding: 60px;
+            color: white;
+            text-align: center;
+        }
+
+        .promo-banner h3 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .promo-banner p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .promo-btn {
+            background: white;
+            color: #f97316;
+            box-shadow: none;
+        }
+
+        /* Контакты */
+        .contact {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 30px;
+        }
+
+        .contact-details p {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 16px;
+        }
+
+        .contact-details i {
+            width: 24px;
+            color: #f97316;
+            font-size: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 16px;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+        }
+
+        /* Футер */
+        .footer {
+            padding: 40px 0 30px;
+            border-top: 1px solid #eaeaea;
+            background: #f8f9fc;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #4b5565;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #f97316;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            font-size: 22px;
+        }
+
+        .social-links a {
+            color: #4b5565;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #f97316;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h2 {
+                font-size: 42px;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .header .container {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+
+            .promo-banner {
+                padding: 40px 20px;
+            }
+
+            .promo-banner h3 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>FitPower</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#promo">Акции</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-user"></i>
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-блок -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Заряжай свою <span>силу</span> с FitPower</h2>
+                <p>Спортивное питание премиум-класса. Протеины, гейнеры, аминокислоты и жиросжигатели для твоих целей.</p>
+                <div>
+                    <a href="#catalog" class="btn">В каталог</a>
+                    <a href="#about" class="btn btn-outline">О магазине</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Категории -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Категории</h2>
+            <p class="section-desc">Выбери то, что нужно именно тебе</p>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-flask"></i></div>
+                    <h3>Протеин</h3>
+                    <p>Сывороточный, казеин, изолят</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Энергия</h3>
+                    <p>Предтреники, кофеин</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Здоровье</h3>
+                    <p>Витамины, Омега, суставы</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-fire"></i></div>
+                    <h3>Жиросжигатели</h3>
+                    <p>L-карнитин, термогеники</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-muscle"></i></div>
+                    <h3>Масса</h3>
+                    <p>Гейнеры, креатин</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-capsules"></i></div>
+                    <h3>Аминокислоты</h3>
+                    <p>BCAA, EAA, глутамин</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Товары (каталог) -->
+    <section id="catalog" class="products">
+        <div class="container">
+            <div class="products-header">
+                <div>
+                    <h2 class="section-title">Хиты продаж</h2>
+                    <p class="section-desc">Самые популярные товары этой недели</p>
+                </div>
+                <a href="#" class="btn-outline" style="padding: 12px 28px; text-decoration: none;">Смотреть все</a>
+            </div>
+            <div class="product-grid" id="product-grid">
+                <!-- Карточки товаров будут добавлены через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-truck"></i>
+                    <h4>Бесплатная доставка</h4>
+                    <p>При заказе от 3000₽ по всей России</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Оригинальная продукция</h4>
+                    <p>Только сертифицированные бренды</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Поддержка 24/7</h4>
+                    <p>Отвечаем на вопросы в любое время</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-gift"></i>
+                    <h4>Подарки и скидки</h4>
+                    <p>Постоянным клиентам</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Акции -->
+    <section id="promo" class="promo">
+        <div class="container">
+            <div class="promo-banner">
+                <h3>-20% на первую покупку</h3>
+                <p>Для новых клиентов скидка на весь ассортимент. Промокод: FITPOWER20</p>
+                <a href="#catalog" class="btn promo-btn">Выбрать товары</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас и контакты -->
+    <section id="about" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>О магазине FitPower</h3>
+                    <p style="color: #4b5565; margin-bottom: 30px;">Мы работаем с 2018 года и помогаем спортсменам достигать целей. В нашем ассортименте только проверенные бренды: Optimum Nutrition, BSN, MuscleTech, Dymatize и другие.</p>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Спортивная, 15</p>
+                        <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> info@fitpower.ru</p>
+                        <p><i class="fas fa-clock"></i> Ежедневно с 9:00 до 21:00</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="font-size: 28px; margin-bottom: 20px;">Остались вопросы?</h3>
+                    <form id="contactForm" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами в ближайшее время.');">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="Email" required>
+                        <textarea placeholder="Ваш вопрос" required></textarea>
+                        <button type="submit" class="btn" style="width: 100%;">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <h1 style="font-size: 24px;">FitPower</h1>
+                </div>
+                <div class="footer-links">
+                    <a href="#catalog">Каталог</a>
+                    <a href="#about">О нас</a>
+                    <a href="#promo">Акции</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 FitPower. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипт для добавления товаров -->
+    <script>
+        (function() {
+            const products = [
+                {
+                    id: 1,
+                    name: 'Optimum Nutrition Gold Standard Whey',
+                    category: 'Протеин',
+                    price: 4590,
+                    oldPrice: 5200,
+                    desc: 'Сывороточный протеин, 907г, шоколад',
+                    badge: 'Хит'
+                },
+                {
+                    id: 2,
+                    name: 'BSN Syntha-6',
+                    category: 'Протеин',
+                    price: 3890,
+                    oldPrice: null,
+                    desc: 'Многокомпонентный протеин, 908г, ваниль',
+                    badge: 'Топ'
+                },
+                {
+                    id: 3,
+                    name: 'Cellucor C4 Original',
+                    category: 'Энергия',
+                    price: 2790,
+                    oldPrice: 3200,
+                    desc: 'Предтренировочный комплекс, 195г',
+                    badge: '-13%'
+                },
+                {
+                    id: 4,
+                    name: 'Dymatize ISO 100',
+                    category: 'Протеин',
+                    price: 5290,
+                    oldPrice: null,
+                    desc: 'Гидролизованный изолят, 700г, печенье',
+                    badge: 'NEW'
+                },
+                {
+                    id: 5,
+                    name: 'Optimum Nutrition BCAA 1000',
+                    category: 'Аминокислоты',
+                    price: 1890,
+                    oldPrice: 2200,
+                    desc: 'Капсулы, 60 порций',
+                    badge: null
+                },
+                {
+                    id: 6,
+                    name: 'MuscleTech NitroTech Whey Gold',
+                    category: 'Протеин',
+                    price: 4190,
+                    oldPrice: 4800,
+                    desc: 'Сывороточный протеин, 908г, клубника',
+                    badge: null
+                },
+                {
+                    id: 7,
+                    name: 'BSN Cellmass',
+                    category: 'Масса',
+                    price: 2390,
+                    oldPrice: null,
+                    desc: 'Креатин матрица, 420г',
+                    badge: null
+                },
+                {
+                    id: 8,
+                    name: 'Universal Animal Pak',
+                    category: 'Здоровье',
+                    price: 3290,
+                    oldPrice: null,
+                    desc: 'Витаминный комплекс, 44 пакета',
+                    badge: 'Хит'
+                }
+            ];
+
+            const grid = document.getElementById('product-grid');
+            
+            function renderProducts() {
+                let html = '';
+                products.forEach(product => {
+                    html += `
+                        <div class="product-card">
+                            <div class="product-image">
+                                <i class="fas fa-cube"></i>
+                                ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">${product.category}</div>
+                                <div class="product-title">${product.name}</div>
+                                <div class="product-desc">${product.desc}</div>
+                                <div class="product-footer">
+                                    <div class="product-price">
+                                        ${product.price}₽
+                                        ${product.oldPrice ? `<small>${product.oldPrice}₽</small>` : ''}
+                                    </div>
+                                    <button class="add-to-cart" onclick="alert('Товар добавлен в корзину (демо-режим)')">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                grid.innerHTML = html;
+            }
+
+            renderProducts();
+
+            // Плавный скролл для якорей
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+  {"id":1,"name":"Whey Protein — 2kg","price":3490,"image":"https://via.placeholder.com/400x300?text=Whey+Protein"},
+  {"id":2,"name":"Creatine Monohydrate — 300g","price":990,"image":"https://via.placeholder.com/400x300?text=Creatine"},
+  {"id":3,"name":"BCAA — 500g","price":1250,"image":"https://via.placeholder.com/400x300?text=BCAA"},
+  {"id":4,"name":"Pre-Workout — 300g","price":1590,"image":"https://via.placeholder.com/400x300?text=Pre-Workout"},
+  {"id":5,"name":"Vitamins Complex — 60 caps","price":790,"image":"https://via.placeholder.com/400x300?text=Vitamins"},
+  {"id":6,"name":"Mass Gainer — 4kg","price":4990,"image":"https://via.placeholder.com/400x300?text=Gainer"}
+]
